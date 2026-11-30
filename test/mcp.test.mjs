@@ -23,7 +23,9 @@ async function withLocal(run) {
 }
 
 const rpc = async (local, method, params) => (await handleRpc(local, { jsonrpc: '2.0', id: 1, method, params })).result;
-const headers = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
+// Each request on a connection of its own: every test starts a server on a free port, the system hands the same
+// port out again, and a connection kept from the test before is then a dead one (seen as ECONNRESET on GitHub).
+const headers = { authorization: `Bearer ${token}`, 'content-type': 'application/json', connection: 'close' };
 
 // Plays the app once: takes the next command and answers it.
 async function answerOne(base, answer) {
@@ -96,13 +98,13 @@ test('a tool call reaches the app and brings its answer back', () =>
 
 test('the pairing page carries the link for the app and the relay needs the token', () =>
   withLocal(async (local, base) => {
-    const page = await (await fetch(`${base}/`)).text();
+    const page = await (await fetch(`${base}/`, { headers: { connection: 'close' } })).text();
     assert.match(page, /<svg/);
     const link = new URL(local.link);
     assert.equal(link.searchParams.get('url'), 'http://192.168.1.20:9124/reports');
     assert.equal(link.searchParams.get('token'), token);
     assert.equal(link.searchParams.get('remote'), '1');
-    assert.equal((await fetch(`${base}/remote/poll`)).status, 401);
+    assert.equal((await fetch(`${base}/remote/poll`, { headers: { connection: 'close' } })).status, 401);
   }));
 
 test('the program speaks the protocol over standard input and output', async () => {

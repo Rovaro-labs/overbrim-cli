@@ -1,0 +1,49 @@
+{
+  "name": "overbrim",
+  "version": "1.0.0",
+  "description": "Shows the web page or game you are building on your iPhone, in the Overbrim app, and lets an AI assistant drive it (MCP server)",
+  "license": "MIT",
+  "keywords": [
+    "overbrim",
+    "iphone",
+    "ios",
+    "mobile",
+    "testing",
+    "web games",
+    "dev server",
+    "qr code",
+    "mcp",
+    "model context protocol"
+  ],
+  "homepage": "https://overbrim.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rovaro-labs/overbrim-cli.git"
+  },
+  "bugs": {
+    "url": "https://overbrim.app/support"
+  },
+  "type": "module",
+  "private": true,
+  "bin": {
+    "overbrim": "mcp/overbrim.mjs",
+    "overbrim-mcp": "mcp/overbrim-mcp.mjs"
+  },
+  "files": [
+    "mcp",
+    "server/reports.mjs",
+    "server/feed.mjs",
+    "server/page-scripts.mjs",
+    "server/tools.mjs",
+    "server/image.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

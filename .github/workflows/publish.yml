@@ -1,0 +1,39 @@
+# Publishes the package to npm when a version tag is pushed (v1.0.0 for version 1.0.0), through npm's trusted
+# publishing: GitHub proves to npm which repository and workflow is asking, so no token is kept anywhere, and npm
+# attaches a provenance statement that ties the version to this commit.
+# One-time set-up on npmjs.com (package settings, Trusted Publisher, GitHub Actions): organization `Rovaro-labs`,
+# repository `overbrim-cli`, workflow filename `publish.yml`, no environment, `npm publish` allowed.
+# This file is written by the Overbrim repository's export (`ops/package-repo/` there): change it there.
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  id-token: write   # what lets GitHub vouch for this run to npm
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: The tag is the package's version, and the package may be published
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"; exit 1
+          fi
+          if [ "$(node -p "Boolean(require('./package.json').private)")" = "true" ]; then
+            echo "::error::package.json still says \"private\": true"; exit 1
+          fi
+      - run: npm ci
+      - run: npm test
+      - run: npm pack --dry-run
+      - run: npm publish

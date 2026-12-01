@@ -1,8 +1,9 @@
-# Publishes the package to npm when a version tag is pushed (v1.0.0 for version 1.0.0), through npm's trusted
-# publishing: GitHub proves to npm which repository and workflow is asking, so no token is kept anywhere, and npm
-# attaches a provenance statement that ties the version to this commit.
+# Stages the package on npm when a version tag is pushed (v1.0.1 for version 1.0.1), through npm's trusted
+# publishing: GitHub proves to npm which repository and workflow is asking, so no token is kept anywhere. The
+# version then waits on npmjs.com until the owner approves it with his security key (npm's staged publishing,
+# the owner's choice on 2026-12-01): nobody who gets into this repository can publish without him.
 # One-time set-up on npmjs.com (package settings, Trusted Publisher, GitHub Actions): organization `Rovaro-labs`,
-# repository `overbrim-cli`, workflow filename `publish.yml`, no environment, `npm publish` allowed.
+# repository `overbrim-cli`, workflow filename `publish.yml`, no environment, «Allow npm publish» left unchecked.
 # This file is written by the Overbrim repository's export (`ops/package-repo/` there): change it there.
 name: Publish to npm
 
@@ -36,4 +37,4 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm pack --dry-run
-      - run: npm publish
+      - run: npm stage publish

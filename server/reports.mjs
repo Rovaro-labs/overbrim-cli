@@ -115,6 +115,9 @@ export const association = (appId) => ({
 // text and as the two links, and only once it has read as an http(s) address. `head` is extra markup for that
 // site's own head (its visit counter), which needs to be told where it is asked from: `referrer` then names the
 // site alone (`strict-origin`), never the address; the link to the page itself stays `noreferrer`.
+// The app icon's filament, drawn as light above the open page's words.
+const FILAMENT = 'M 230 660 C 230 360, 420 250, 530 370 C 640 490, 570 660, 460 610 C 350 560, 440 390, 610 420 C 740 442, 794 540, 794 690';
+
 export const openPage = (url, { installUrl, appStoreId, head = '', referrer = 'no-referrer' } = {}) => {
   const app = url ? `overbrim://open?url=${encodeURIComponent(url.href)}` : '';
   const banner = appStoreId ? `\n<meta name="apple-itunes-app" content="app-id=${appStoreId}${url ? `, app-argument=${escapeHtml(app)}` : ''}">` : '';
@@ -154,18 +157,28 @@ export const openPage = (url, { installUrl, appStoreId, head = '', referrer = 'n
 <meta name="referrer" content="${referrer}">${banner}${head}
 <title>Overbrim${url ? ` · ${host}` : ''}</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f1b2d; color: #eef3fa;
-         font: 17px/1.5 -apple-system, system-ui, sans-serif; }
-  main { max-width: 24rem; padding: 2rem; text-align: center; }
-  h1 { font-size: 1.3rem; margin: 0 0 0.3rem; overflow-wrap: anywhere; }
-  p { margin: 0.6rem 0; color: #b9c6d8; overflow-wrap: anywhere; }
-  p.note { margin-top: 1.4rem; color: #eef3fa; }
-  a.button { display: block; margin-top: 1.4rem; padding: 0.9rem 1.2rem; border-radius: 0.9rem; background: #f2b84b;
-             color: #1a2233; font-weight: 600; text-decoration: none; }
-  a.plain { display: block; margin-top: 1.1rem; color: #b9c6d8; }
+  /* The app's look: one warm light on near-black; the button is lit, never a flat fill. The display face comes from
+     the product site's /assets (elsewhere the system's own stands in). */
+  @font-face { font-family: 'Bricolage'; src: url('/assets/bricolage.woff2') format('woff2'); font-weight: 200 800;
+               font-stretch: 75% 100%; font-display: swap; }
+  html { background: #070504; color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; color: #cdbfae;
+         font: 17px/1.5 -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+         background: radial-gradient(70% 45% at 50% 38%, #ff7a1a1f, #0000 70%), #070504; }
+  main { width: min(100%, 24rem); padding: max(2rem, env(safe-area-inset-top)) 1.5rem 2rem; text-align: center; box-sizing: border-box; }
+  .mark { display: block; width: 3.4rem; height: 2.6rem; margin: 0 auto 1.6rem; overflow: visible; }
+  h1 { margin: 0 0 0.3rem; color: #fff1d6; font: 800 2.1rem/1 'Bricolage', 'Arial Narrow', sans-serif; font-stretch: 80%;
+       letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  p { margin: 0.6rem 0; color: #9c8d7c; font-size: 0.9rem; overflow-wrap: anywhere; }
+  p.note { margin-top: 1.6rem; color: #e9dfd2; font-size: 1rem; }
+  a.button { display: block; margin-top: 1.8rem; padding: 0.95rem 1.2rem; border-radius: 1rem; border: 1px solid #ff7a1a;
+             background: #ff7a1a14; color: #fff1d6; font-weight: 600; text-decoration: none;
+             box-shadow: 0 0 1.4rem #ff7a1a59, inset 0 0 1.1rem #ff7a1a2e; }
+  a.plain { display: block; margin-top: 1.2rem; color: #b9aa97; text-underline-offset: 0.25em; }
   [hidden] { display: none !important; }
 </style>
 <main>
+  <svg class="mark" viewBox="40 120 944 760" aria-hidden="true"><defs><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter></defs><g fill="none" stroke-linecap="round"><path d="${FILAMENT}" stroke="#ff7a1a" stroke-width="120" opacity="0.6" filter="url(#glow)"/><path d="${FILAMENT}" stroke="#ff7a1a" stroke-width="56"/><path d="${FILAMENT}" stroke="#fff1d6" stroke-width="20"/></g></svg>
   <h1 id="host">${host}</h1>
   <p id="address">${href}</p>
   <p class="note" id="wrong" hidden data-en="This link does not lead to a web page." data-es="Este enlace no lleva a ninguna página web."></p>

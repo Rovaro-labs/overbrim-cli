@@ -24,7 +24,6 @@
     "url": "https://overbrim.app/support"
   },
   "type": "module",
-  "private": true,
   "bin": {
     "overbrim": "mcp/overbrim.mjs",
     "overbrim-mcp": "mcp/overbrim-mcp.mjs"

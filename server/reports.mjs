@@ -374,7 +374,8 @@ export function createApp({ dir, token, publicUrl, appId, feed, installUrl, appS
         try {
           file = await (await import('./pad-assets.mjs')).padFile(pathname, { relay: publicUrl });
         } catch (error) {
-          console.error(error);
+          // The npm package leaves the pad out (its files need the app's Swift source): there it is just not found.
+          if (error.code !== 'ERR_MODULE_NOT_FOUND') console.error(error);
         }
         return file ? send(res, 200, file.body, file.type) : send(res, 404, { error: 'not found' });
       }

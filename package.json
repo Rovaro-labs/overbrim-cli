@@ -1,6 +1,6 @@
 {
   "name": "overbrim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shows the web page or game you are building on your iPhone, in the Overbrim app, and lets an AI assistant drive it (MCP server)",
   "license": "MIT",
   "keywords": [

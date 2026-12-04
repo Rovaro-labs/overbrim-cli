@@ -9,6 +9,8 @@ Two programs for the Overbrim iPhone app, both run on your computer:
 
 Everything stays on your own network unless you ask for `--tunnel`.
 
+The app: [Overbrim on the App Store](https://apps.apple.com/app/overbrim-web-gaming/id6834595009) (iPhone).
+
 ## See your dev server on the iPhone
 
 With the dev server running (Vite, Next, anything on a local port):

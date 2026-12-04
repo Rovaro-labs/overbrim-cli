@@ -144,10 +144,9 @@ export const openPage = (url, { installUrl, appStoreId, head = '', referrer = 'n
     id('host').textContent = 'Overbrim';
     id('wrong').hidden = false;
     id('app').hidden = id('web').hidden = true;
-    if (id('get')) id('get').className = 'button';
   }`;
   const get = installUrl
-    ? `\n  <a class="plain" id="get" href="${escapeHtml(installUrl)}" data-en="Get Overbrim" data-es="Conseguir Overbrim">Get Overbrim</a>`
+    ? `\n  <a class="store" id="get" href="${escapeHtml(installUrl)}"><img class="en" src="https://overbrim.app/assets/app-store-en.svg" alt="Download on the App Store" width="150" height="50"><img class="es" src="https://overbrim.app/assets/app-store-es.svg" alt="Consíguelo en el App Store" width="150" height="50"></a>`
     : '';
   return `<!doctype html>
 <html lang="en">
@@ -175,6 +174,10 @@ export const openPage = (url, { installUrl, appStoreId, head = '', referrer = 'n
              background: #ff7a1a14; color: #fff1d6; font-weight: 600; text-decoration: none;
              box-shadow: 0 0 1.4rem #ff7a1a59, inset 0 0 1.1rem #ff7a1a2e; }
   a.plain { display: block; margin-top: 1.2rem; color: #b9aa97; text-underline-offset: 0.25em; }
+  /* Apple's own badge (the product site's files), one per language. */
+  a.store { display: block; margin-top: 1.6rem; }
+  a.store img { display: block; height: 3.2rem; width: auto; margin: 0 auto; }
+  html[lang="es"] a.store .en, html:not([lang="es"]) a.store .es { display: none; }
   [hidden] { display: none !important; }
 </style>
 <main>
@@ -198,7 +201,7 @@ export const openPage = (url, { installUrl, appStoreId, head = '', referrer = 'n
     id(note).hidden = false;
     id('app').className = 'plain';
     id('app').hidden = !apple;
-    (id('get') || id('web')).className = 'button';
+    if (!id('get')) id('web').className = 'button';
   };
   if (apple${url ? '' : ' && asked'}) {
     // When the app opens, this page goes to the background and the wait is dropped.
